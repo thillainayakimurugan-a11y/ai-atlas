@@ -1,0 +1,47 @@
+{
+  "name": "atlas-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ATLAS AI - JARVIS-inspired personal AI assistant with real-time voice, live web search, 3D orb, MongoDB persistence, and permission-controlled tools.",
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "^3.9.0",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "bcryptjs": "^3.0.2",
+    "cheerio": "^1.0.0",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.4.7",
+    "jose": "^6.0.10",
+    "lucide-react": "^0.475.0",
+    "mathjs": "^14.2.1",
+    "mongoose": "^9.13.4",
+    "next": "^16.5.1",
+    "pdf-parse": "^2.4.5",
+    "playwright": "^1.66.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "tailwind-merge": "^3.0.2",
+    "three": "^0.187.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.9",
+    "@types/node": "^22.13.5",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@types/three": "^0.187.0",
+    "eslint": "^9.21.0",
+    "eslint-config-next": "^16.5.1",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3"
+  }
+}
