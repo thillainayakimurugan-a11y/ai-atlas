@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getAuthenticatedUser } from "@/lib/auth";
+import { createSessionToken, getAuthenticatedUser, setSessionCookie } from "@/lib/auth";
 import { updateLocalUserPreferences } from "@/lib/local-auth-store";
 import { preferencesUpdateSchema } from "@/lib/validation";
 import { DEFAULT_USER_PREFERENCES } from "@/models/User";
@@ -44,7 +44,18 @@ export async function PATCH(request: Request) {
   };
 
   const updated = updateLocalUserPreferences(user.id, nextPrefs);
+  const finalPrefs = updated?.preferences || nextPrefs;
+
+  // Keep signed JWT cookie updated so preferences persist across serverless instances
+  const refreshedToken = await createSessionToken({
+    userId: user.id,
+    email: user.email,
+    name: user.name,
+    preferences: finalPrefs,
+  });
+  await setSessionCookie(refreshedToken);
+
   return NextResponse.json({
-    preferences: updated?.preferences || nextPrefs,
+    preferences: finalPrefs,
   });
 }

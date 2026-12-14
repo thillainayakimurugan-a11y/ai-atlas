@@ -43,13 +43,19 @@ export function AuthModal({ initialMode = "login", onAuthenticated }: AuthModalP
         body: JSON.stringify(payload),
       });
 
-      const data = (await res.json()) as {
-        user?: AuthenticatedUserDTO;
-        error?: string;
-      };
+      const rawText = await res.text();
+      let data: { user?: AuthenticatedUserDTO; error?: string } = {};
+      try {
+        data = rawText ? (JSON.parse(rawText) as { user?: AuthenticatedUserDTO; error?: string }) : {};
+      } catch {
+        data = {};
+      }
 
       if (!res.ok || !data.user) {
-        setError(data.error || "Authentication failed.");
+        setError(
+          data.error ||
+            `Authentication failed (HTTP ${res.status}). Please try again.`
+        );
         return;
       }
 
